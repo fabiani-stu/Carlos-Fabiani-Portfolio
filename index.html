@@ -642,12 +642,7 @@ var P=[
   blurb:"Two aviators in the flat, graphic language of UPA cartoons.",
   text:["A character proposal in the flat, graphic language of UPA cartoons, with poses and expression sheets for both characters."],
   facts:[["Type","Character proposal"],["Style","UPA"]],
-  media:[["img/lucky-1.jpg","Poses"],["img/lucky-2.jpg","Expressions"]]},
- {id:"saint-jordi",t:"Saint Jordi Reboot",cat:"2d",sc:"Character design",tag:"Sketch to final",cut:{src:"img/cut-jordi.png",h:"165%",t:"7%",word:"Jordi"},
-  blurb:"A redesign of Saint George, from thumbnails to the final character.",
-  text:["A redesign of Saint George, from thumbnail sketches and head studies to the final character."],
-  facts:[["Type","Character redesign"],["Process","Thumbnails, head studies, final"]],
-  media:[["img/saint-jordi-1.jpg","Sketch to final"]]}
+  media:[["img/lucky-1.jpg","Poses"],["img/lucky-2.jpg","Expressions"]]}
 ];
 var ORD={film:0,"2d":1,"3d":2};P.sort(function(a,b){return ORD[a.cat]-ORD[b.cat];});
 var byId={};P.forEach(function(p,i){p.n=i+1;byId[p.id]=p;});
