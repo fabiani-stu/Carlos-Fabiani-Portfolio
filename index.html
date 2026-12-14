@@ -608,11 +608,11 @@ var P=[
   text:["Rika is a young climber who dreams of conquering one of the highest mountains in the world.","On the way up she finds a semi-liquid creature in a hidden cave. It needs to reach the summit to survive, so the two fuse: it wraps around her back and becomes a pair of giant arms that help her climb.","The project follows her through three phases, from climber to full symbiosis, with lineup, acting poses, props, expressions and turnarounds."],
   facts:[["Type","Character design, three phases"],["Includes","Lineup, actings, props, expressions, turnaround, backgrounds"],["Tool","Clip Studio Paint"]],
   media:[["img/rika-1.jpg","Phase 1"],["img/rika-2.jpg","Phase 2"],["img/rika-3.jpg","Phase 3"],["img/rika-4.jpg","Lineup"],["img/rika-5.jpg","Actings"],["img/rika-6.jpg","Props and expressions"],["img/rika-7.jpg","Turnaround"]]},
- {id:"luck",t:"Luck",cat:"3d",sc:"3D · Organic sculpt",tag:"In progress",live:1,liveText:"I'm sculpting this character right now. More progress coming soon.",cut:{src:"img/cut-luck.png",h:"165%",t:"6%"},
-  blurb:"A character concept I'm turning into a 3D model, sculpted in ZBrush.",
-  text:["Luck starts from a character concept: a kid with a mechanical arm and leg and a helmet slung over his shoulder.","I'm taking him into 3D, sculpting him in ZBrush. Right now he's at the blocking stage, with the main shapes of the body laid out against the turnaround."],
-  facts:[["Type","Organic modeling, character"],["Status","In progress · blocking"],["Tool","ZBrush"],["Reference","Character concept and turnaround"]],
-  media:[["img/luck-1.jpg","Character concept"],["img/luck-2.jpg","Turnaround"],["img/luck-3.jpg","ZBrush · blocking"]]},
+ {id:"luke",t:"Luke",cover:"img/luke-render-1.jpg",cat:"3d",sc:"3D · Character",tag:"ZBrush",
+  blurb:"A full character taken from 2D concept to a polypainted 3D sculpt, sculpted in ZBrush and rendered in Marmoset Toolbag.",
+  text:["Luke starts from a character concept: a kid with a mechanical arm and leg and a helmet slung over his shoulder.","I took him into 3D in ZBrush, from a blocking built out of simple shapes against the turnaround to the final sculpt, refining him step by step.","The fun part was the contrast: soft organic anatomy next to hard mechanical prosthetics, cloth folds next to metal panels. He is polypainted and rendered in Marmoset Toolbag."],
+  facts:[["Type","Character, organic and hard-surface sculpt"],["Process","Concept, blocking, sculpt, polypaint"],["Tools","ZBrush, Marmoset Toolbag"],["Context","Uni character modeling class"]],
+  media:[["img/luke-render-1.jpg","Render · Marmoset Toolbag"],["img/luke-render-2.jpg","Render"],["img/luke-render-3.jpg","Render · back"],["video/luke.mp4","Turntable · ZBrush","img/luke-color.jpg"],["img/luke-color.jpg","Final · polypaint"],["img/luke-sculpt.jpg","Final · sculpt"],["img/luke-head.jpg","Head and helmet"],["img/luke-arms.jpg","Organic vs mechanical"],["img/luke-legs.jpg","Cloth vs metal"],["img/luck-1.jpg","Character concept"],["img/luck-2.jpg","Turnaround"],["img/luck-3.jpg","ZBrush · blocking"]]},
  {id:"flamethrower",t:"Flamethrower",cat:"3d",sc:"3D · Hard surface",tag:"Maya",
   blurb:"High poly hard-surface model of my own design.",
   text:["A flamethrower I designed and modeled in Maya for a uni project.","The hardest part was keeping the topology consistent, with the same density of quads from the barrel down to the smallest screw.","Next step is the bake: moving all that detail onto a much lighter model through textures."],
@@ -666,11 +666,11 @@ function card(p){
 var G=[
  {id:"film",hash:"short-films",n:"01",t:"Short films",cover:"img/mk-1.jpg",d:"Films made with a crew, from one-week sprints to a seven-minute short with twenty people."},
  {id:"2d",hash:"drawn-2d",n:"02",t:"Drawn · 2D",cover:"img/personal-1.jpg",d:"Character design, background art and personal illustration, from first sketch to final colour."},
- {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/hangar-1.jpg",d:"Hard-surface models, an environment and a prop in Maya, and a character I'm sculpting in ZBrush."}
+ {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/hangar-1.jpg",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
 ];
 var GH={};G.forEach(function(g){GH[g.hash]=g;g.items=P.filter(function(p){return p.cat===g.id;});});
 function groupOf(p){for(var i=0;i<G.length;i++)if(G[i].id===p.cat)return G[i];}
-document.getElementById("work-intro").textContent=P.length+" projects in three sections: the short films I've worked on with a crew, what I draw in 2D, and what I build in Maya.";
+document.getElementById("work-intro").textContent=P.length+" projects in three sections: the short films I've worked on with a crew, what I draw in 2D, and what I build in 3D.";
 document.getElementById("hub").innerHTML=G.map(function(g){
   return '<a class="hub-tile" href="#'+g.hash+'"><div class="hub-img"><img src="'+g.cover+'" alt="" loading="lazy"></div><div class="hub-body"><span class="group-num">'+g.n+'</span><h2>'+g.t+'</h2><p>'+g.d+'</p><div class="card-foot"><span class="mono">'+g.items.length+' projects</span><span class="mono go">Open →</span></div></div></a>';
 }).join("");
