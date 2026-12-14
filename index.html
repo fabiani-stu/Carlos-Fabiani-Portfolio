@@ -186,6 +186,8 @@ section.block{padding-top:clamp(56px,8vw,112px)}
 .hub-img{aspect-ratio:4/3;overflow:hidden;background:#0A0A0C}
 .hub-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .hub-tile:hover .hub-img img{transform:scale(1.05)}
+.hub-img video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:52.4% 52%;transform:scale(1.6);transition:transform .6s ease}
+.hub-tile:hover .hub-img video{transform:scale(1.68)}
 .hub-body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .hub-body h2{font-size:clamp(28px,3vw,44px)}
 .hub-body p{color:#CFCBD3;font-size:15px}
@@ -202,7 +204,7 @@ section.block{padding-top:clamp(56px,8vw,112px)}
 .grid.g4.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1100px){.grid.g4.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.grid.g4.g3{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.hub{grid-template-columns:minmax(0,1fr)}.hub-img{aspect-ratio:16/9}}
+@media (max-width:900px){.hub{grid-template-columns:minmax(0,1fr)}.hub-img{aspect-ratio:16/9}.hub-img video{transform-origin:52.4% 52.7%;transform:scale(1.2)}.hub-tile:hover .hub-img video{transform:scale(1.25)}}
 .group{padding-top:clamp(48px,6vw,88px);scroll-margin-top:72px}
 .group-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:end;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
 .group-num{font-family:var(--mono);font-size:clamp(28px,3.4vw,48px);color:var(--accent);line-height:1}
@@ -667,13 +669,13 @@ function card(p){
 var G=[
  {id:"film",hash:"short-films",n:"01",t:"Short films",cover:"img/mk-1.jpg",d:"Films made with a crew, from one-week sprints to a seven-minute short with twenty people."},
  {id:"2d",hash:"drawn-2d",n:"02",t:"Drawn · 2D",cover:"img/personal-1.jpg",d:"Character design, background art and personal illustration, from first sketch to final colour."},
- {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/luke-render-2.jpg",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
+ {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/luke-render-2.jpg",video:"video/luke.mp4",bg:"#303030",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
 ];
 var GH={};G.forEach(function(g){GH[g.hash]=g;g.items=P.filter(function(p){return p.cat===g.id;});});
 function groupOf(p){for(var i=0;i<G.length;i++)if(G[i].id===p.cat)return G[i];}
 document.getElementById("work-intro").textContent=P.length+" projects in three sections: the short films I've worked on with a crew, what I draw in 2D, and what I build in 3D.";
 document.getElementById("hub").innerHTML=G.map(function(g){
-  return '<a class="hub-tile" href="#'+g.hash+'"><div class="hub-img"><img src="'+g.cover+'" alt="" loading="lazy"></div><div class="hub-body"><span class="group-num">'+g.n+'</span><h2>'+g.t+'</h2><p>'+g.d+'</p><div class="card-foot"><span class="mono">'+g.items.length+' projects</span><span class="mono go">Open →</span></div></div></a>';
+  return '<a class="hub-tile" href="#'+g.hash+'"><div class="hub-img">'+(g.video?'<video src="'+g.video+'" style="background:'+(g.bg||'#0A0A0C')+'" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>':'<img src="'+g.cover+'" alt="" loading="lazy">')+'</div><div class="hub-body"><span class="group-num">'+g.n+'</span><h2>'+g.t+'</h2><p>'+g.d+'</p><div class="card-foot"><span class="mono">'+g.items.length+' projects</span><span class="mono go">Open →</span></div></div></a>';
 }).join("");
 document.getElementById("tabs").innerHTML=G.map(function(g){return '<a href="#'+g.hash+'" data-tab="'+g.hash+'"><span class="mono">'+g.n+'</span> '+g.t+' <sup>'+g.items.length+'</sup></a>';}).join("");
 function showSection(g){
