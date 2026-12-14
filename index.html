@@ -669,7 +669,7 @@ function card(p){
 var G=[
  {id:"film",hash:"short-films",n:"01",t:"Short films",cover:"img/mk-1.jpg",d:"Films made with a crew, from one-week sprints to a seven-minute short with twenty people."},
  {id:"2d",hash:"drawn-2d",n:"02",t:"Drawn · 2D",cover:"img/personal-1.jpg",d:"Character design, background art and personal illustration, from first sketch to final colour."},
- {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/luke-render-2.jpg",video:"video/luke.mp4",bg:"#303030",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
+ {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/luke-render-2.jpg",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
 ];
 var GH={};G.forEach(function(g){GH[g.hash]=g;g.items=P.filter(function(p){return p.cat===g.id;});});
 function groupOf(p){for(var i=0;i<G.length;i++)if(G[i].id===p.cat)return G[i];}
