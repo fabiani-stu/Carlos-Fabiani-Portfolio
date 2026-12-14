@@ -261,6 +261,7 @@ section.block{padding-top:clamp(56px,8vw,112px)}
 .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(14,14,16,.85);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .nav-btn:hover{border-color:var(--accent);color:var(--accent)}
 .nav-btn.prev{left:14px}.nav-btn.next{right:14px}
+.nav-btn,.counter{z-index:3}
 .nav-btn[hidden],.counter[hidden]{display:none}
 .nav-btn[disabled]{opacity:.3;cursor:default}
 .counter{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;background:rgba(14,14,16,.85);padding:5px 10px;border-radius:6px}
@@ -608,11 +609,11 @@ var P=[
   text:["Rika is a young climber who dreams of conquering one of the highest mountains in the world.","On the way up she finds a semi-liquid creature in a hidden cave. It needs to reach the summit to survive, so the two fuse: it wraps around her back and becomes a pair of giant arms that help her climb.","The project follows her through three phases, from climber to full symbiosis, with lineup, acting poses, props, expressions and turnarounds."],
   facts:[["Type","Character design, three phases"],["Includes","Lineup, actings, props, expressions, turnaround, backgrounds"],["Tool","Clip Studio Paint"]],
   media:[["img/rika-1.jpg","Phase 1"],["img/rika-2.jpg","Phase 2"],["img/rika-3.jpg","Phase 3"],["img/rika-4.jpg","Lineup"],["img/rika-5.jpg","Actings"],["img/rika-6.jpg","Props and expressions"],["img/rika-7.jpg","Turnaround"]]},
- {id:"luke",t:"Luke",cover:"img/luke-render-1.jpg",cat:"3d",sc:"3D · Character",tag:"ZBrush",
+ {id:"luke",t:"Luke",cover:"img/luke-render-2.jpg",cat:"3d",sc:"3D · Character",tag:"ZBrush",
   blurb:"A full character taken from 2D concept to a polypainted 3D sculpt, sculpted in ZBrush and rendered in Marmoset Toolbag.",
   text:["Luke starts from a character concept: a kid with a mechanical arm and leg and a helmet slung over his shoulder.","I took him into 3D in ZBrush, from a blocking built out of simple shapes against the turnaround to the final sculpt, refining him step by step.","The fun part was the contrast: soft organic anatomy next to hard mechanical prosthetics, cloth folds next to metal panels. He is polypainted and rendered in Marmoset Toolbag."],
   facts:[["Type","Character, organic and hard-surface sculpt"],["Process","Concept, blocking, sculpt, polypaint"],["Tools","ZBrush, Marmoset Toolbag"],["Context","Uni character modeling class"]],
-  media:[["img/luke-render-1.jpg","Render · Marmoset Toolbag"],["img/luke-render-2.jpg","Render"],["img/luke-render-3.jpg","Render · back"],["video/luke.mp4","Turntable · ZBrush","img/luke-color.jpg"],["img/luke-color.jpg","Final · polypaint"],["img/luke-sculpt.jpg","Final · sculpt"],["img/luke-head.jpg","Head and helmet"],["img/luke-arms.jpg","Organic vs mechanical"],["img/luke-legs.jpg","Cloth vs metal"],["img/luck-1.jpg","Character concept"],["img/luck-2.jpg","Turnaround"],["img/luck-3.jpg","ZBrush · blocking"]]},
+  media:[["img/luke-render-2.jpg","Render · Marmoset Toolbag"],["img/luke-render-1.jpg","Render"],["img/luke-render-3.jpg","Render · back"],["video/luke.mp4","Turntable · ZBrush","img/luke-color.jpg","","#303030"],["img/luke-color.jpg","Final · polypaint"],["img/luke-sculpt.jpg","Final · sculpt"],["img/luke-head.jpg","Head and helmet"],["img/luke-arms.jpg","Organic vs mechanical"],["img/luke-legs.jpg","Cloth vs metal"],["img/luck-2.jpg","Concept turnaround"],["img/luke-blocking.jpg","ZBrush · blocking"],["img/luke-evolution.jpg","Evolution · 01 to 08"]]},
  {id:"flamethrower",t:"Flamethrower",cat:"3d",sc:"3D · Hard surface",tag:"Maya",
   blurb:"High poly hard-surface model of my own design.",
   text:["A flamethrower I designed and modeled in Maya for a uni project.","The hardest part was keeping the topology consistent, with the same density of quads from the barrel down to the smallest screw.","Next step is the bake: moving all that detail onto a much lighter model through textures."],
@@ -666,7 +667,7 @@ function card(p){
 var G=[
  {id:"film",hash:"short-films",n:"01",t:"Short films",cover:"img/mk-1.jpg",d:"Films made with a crew, from one-week sprints to a seven-minute short with twenty people."},
  {id:"2d",hash:"drawn-2d",n:"02",t:"Drawn · 2D",cover:"img/personal-1.jpg",d:"Character design, background art and personal illustration, from first sketch to final colour."},
- {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/hangar-1.jpg",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
+ {id:"3d",hash:"built-3d",n:"03",t:"Built · 3D",cover:"img/luke-render-2.jpg",d:"Hard-surface models, an environment and a prop in Maya, and a full character sculpted in ZBrush."}
 ];
 var GH={};G.forEach(function(g){GH[g.hash]=g;g.items=P.filter(function(p){return p.cat===g.id;});});
 function groupOf(p){for(var i=0;i<G.length;i++)if(G[i].id===p.cat)return G[i];}
@@ -793,7 +794,7 @@ function slideHTML(m){
   var isV=/\.mp4$/.test(m[0]);
   /* RULE: every slide is 16:9. Any image that isn't gets a blurred fill of itself behind it, so nothing shows as a vertical strip. Assets should still be prepared at 16:9. */
   var fill=!isV&&!curP.keepRatio;
-  return '<figure class="slide'+(fill?' fill':'')+'"'+(fill?' style="--bg:url(\''+m[0]+'\')"':'')+'>'+(isV?(m[3]==="sound"?'<video src="'+m[0]+'" poster="'+m[2]+'" controls playsinline preload="metadata" data-sound="1" aria-label="'+esc(m[1])+'"></video>':'<video src="'+m[0]+'" poster="'+m[2]+'" muted loop playsinline preload="metadata" aria-label="'+esc(m[1])+'"></video>'):'<img src="'+m[0]+'" alt="'+esc(m[1])+'" loading="lazy">')+'<figcaption>'+esc(m[1])+'</figcaption></figure>';
+  return '<figure class="slide'+(fill?' fill':'')+'"'+(fill?' style="--bg:url(\''+m[0]+'\')"':(isV&&m[4]?' style="background:'+m[4]+'"':''))+'>'+(isV?(m[3]==="sound"?'<video src="'+m[0]+'" poster="'+m[2]+'" controls playsinline preload="metadata" data-sound="1" aria-label="'+esc(m[1])+'"></video>':'<video src="'+m[0]+'" poster="'+m[2]+'" muted loop playsinline preload="metadata" aria-label="'+esc(m[1])+'"></video>'):'<img src="'+m[0]+'" alt="'+esc(m[1])+'" loading="lazy">')+'<figcaption>'+esc(m[1])+'</figcaption></figure>';
 }
 /* YouTube slides show a poster first; the youtube-nocookie player only loads on click */
 function ytButton(id,poster,label){
