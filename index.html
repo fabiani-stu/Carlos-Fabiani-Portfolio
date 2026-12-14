@@ -442,7 +442,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
           <h2>Selected work</h2>
           <a class="btn" href="#work">All projects</a>
         </div>
-        <div class="grid g4" id="home-grid"></div>
+        <div class="grid" id="home-grid"></div>
       </div>
     </section>
   </div>
@@ -685,7 +685,7 @@ function showSection(g){
   var sg=document.getElementById("s-grid");sg.innerHTML=g.items.map(card).join("");sg.classList.toggle("g3",g.items.length%3===0||g.items.length===5);
   [].forEach.call(document.querySelectorAll("#tabs a"),function(a){if(a.dataset.tab===g.hash)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
 }
-document.getElementById("home-grid").innerHTML=["luke","flamethrower","hangar","malas-karas"].map(function(id){return card(byId[id]);}).join("");
+document.getElementById("home-grid").innerHTML=["luke","flamethrower","malas-karas"].map(function(id){return card(byId[id]);}).join("");
 
 /* hero ring - project covers orbiting Carlos's photo: drag, buttons or arrow keys to browse */
 (function(){
